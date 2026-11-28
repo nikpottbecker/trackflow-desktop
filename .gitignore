@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+# Sony Camera Remote SDK darf nicht weiterverteilt werden – lokal ablegen, nie committen
+sony-sdk/
+CrSDK*/
