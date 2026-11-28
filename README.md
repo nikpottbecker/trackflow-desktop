@@ -3,13 +3,14 @@
 # TRACKFLOW Desktop
 
 **Fotos vom iPhone empfangen und Sony-Kamera-Aufnahmen direkt ins Event legen.**
-Das Windows-/Desktop-Gegenstück zur TRACKFLOW-App für Motorsport-, Sport-, Presse- und Event-Fotografen.
+Das Windows- und macOS-Gegenstück zur TRACKFLOW-App für Motorsport-, Sport-, Presse- und Event-Fotografen.
 
-[![Build Windows](https://img.shields.io/github/actions/workflow/status/nikpottbecker/trackflow-desktop/build-windows.yml?branch=main&label=Windows%20build&logo=github&style=for-the-badge)](https://github.com/nikpottbecker/trackflow-desktop/actions/workflows/build-windows.yml)
+[![Build Windows](https://img.shields.io/github/actions/workflow/status/nikpottbecker/trackflow-desktop/build.yml?branch=main&label=Build&logo=github&style=for-the-badge)](https://github.com/nikpottbecker/trackflow-desktop/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/nikpottbecker/trackflow-desktop?include_prereleases&style=for-the-badge&label=Download)](https://github.com/nikpottbecker/trackflow-desktop/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-12%2B-000000?logo=apple&logoColor=white)
 ![Electron](https://img.shields.io/badge/Electron-33-47848F?logo=electron&logoColor=white)
 ![Node](https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white)
 ![Local only](https://img.shields.io/badge/Daten-nur%20lokal-success)
@@ -27,13 +28,13 @@ Das Windows-/Desktop-Gegenstück zur TRACKFLOW-App für Motorsport-, Sport-, Pre
 | **iPhone-Receiver** | Empfängt Fotos von der TRACKFLOW-iPhone-App im WLAN – verschlüsselt, in Teilen fortsetzbar, mit SHA-256-Prüfung. Vorhandene Dateien werden nie überschrieben. |
 | **Sony-Tether** | Aufnahmen der Sony ZV-E10 (USB-Modus *PC-Fernbedienung*, z. B. über Sonys „Imaging Edge Desktop – Remote“) landen automatisch im Event-Ordner. |
 | **Privat** | Kein Konto, keine Cloud, kein Tracking. Alles bleibt auf deinem Rechner und in deinem Netzwerk. |
-| **Einfach** | Installer oder portable `.exe`, QR-Code scannen, fertig. |
+| **Einfach** | Installer oder portable `.exe` (Windows), `.dmg` (macOS), QR-Code scannen, fertig. |
 
 ## Installieren
 
-1. Lade die neueste `TRACKFLOW Desktop …exe` aus den [**Releases**](https://github.com/nikpottbecker/trackflow-desktop/releases) (Installer oder portable).
-2. Starten. Beim ersten Start fragt Windows nach Netzwerkzugriff – **„Privates Netzwerk“ erlauben**.
-3. Windows SmartScreen kann warnen, weil die App (noch) nicht signiert ist: „Weitere Informationen“ → „Trotzdem ausführen“.
+**Windows:** `TRACKFLOW Desktop Setup …exe` (Installer) oder `TRACKFLOW Desktop …exe` (portable) aus den [**Releases**](https://github.com/nikpottbecker/trackflow-desktop/releases) laden. Beim ersten Start „Privates Netzwerk“ erlauben. SmartScreen warnt, weil die App (noch) nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“.
+
+**macOS:** `TRACKFLOW-Desktop-…-mac-arm64.dmg` (Apple Silicon) oder `…-x64.dmg` (Intel) laden, in „Programme“ ziehen. Die App ist nicht notarisiert: beim ersten Start Rechtsklick auf die App, „Öffnen“, bestätigen (oder in Systemeinstellungen › Datenschutz & Sicherheit „Trotzdem öffnen“).
 
 ## iPhone koppeln
 
@@ -56,9 +57,10 @@ npm install
 npm test        # Krypto-Interop mit der iPhone-App, Upload Ende-zu-Ende, Tether
 npm start       # Electron-App starten
 npm run dist    # Windows-Installer + portable .exe
+npm run dist:mac # macOS .dmg (arm64 + Intel)
 ```
 
-Die `.exe` baut GitHub Actions bei jedem Push ([Workflow](.github/workflows/build-windows.yml)); bei einem Tag `v*` wird sie als Release veröffentlicht.
+Die Installer baut GitHub Actions bei jedem Push ([Workflow](.github/workflows/build.yml)); bei einem Tag `v*` wird sie als Release veröffentlicht.
 
 ## Sicherheit & Datenschutz
 
