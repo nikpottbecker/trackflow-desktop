@@ -24,10 +24,10 @@ Das Windows-/Desktop-Gegenstück zur TRACKFLOW-App für Motorsport-, Sport-, Pre
 
 | | |
 |---|---|
-| 📲 **iPhone-Receiver** | Empfängt Fotos von der TRACKFLOW-iPhone-App im WLAN – verschlüsselt, in Teilen fortsetzbar, mit SHA-256-Prüfung. Vorhandene Dateien werden nie überschrieben. |
-| 📷 **Sony-Tether** | Aufnahmen der Sony ZV-E10 (USB-Modus *PC-Fernbedienung*, z. B. über Sonys „Imaging Edge Desktop – Remote“) landen automatisch im Event-Ordner. |
-| 🔒 **Privat** | Kein Konto, keine Cloud, kein Tracking. Alles bleibt auf deinem Rechner und in deinem Netzwerk. |
-| 🖥️ **Einfach** | Installer oder portable `.exe`, QR-Code scannen, fertig. |
+| **iPhone-Receiver** | Empfängt Fotos von der TRACKFLOW-iPhone-App im WLAN – verschlüsselt, in Teilen fortsetzbar, mit SHA-256-Prüfung. Vorhandene Dateien werden nie überschrieben. |
+| **Sony-Tether** | Aufnahmen der Sony ZV-E10 (USB-Modus *PC-Fernbedienung*, z. B. über Sonys „Imaging Edge Desktop – Remote“) landen automatisch im Event-Ordner. |
+| **Privat** | Kein Konto, keine Cloud, kein Tracking. Alles bleibt auf deinem Rechner und in deinem Netzwerk. |
+| **Einfach** | Installer oder portable `.exe`, QR-Code scannen, fertig. |
 
 ## Installieren
 
