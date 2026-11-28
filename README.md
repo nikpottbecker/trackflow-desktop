@@ -1,19 +1,72 @@
+<div align="center">
+
 # TRACKFLOW Desktop
 
-Windows-/Desktop-Gegenstück zur TRACKFLOW-iPhone-App (Fotografen-Workstation für Motorsport, Presse, Events).
+**Fotos vom iPhone empfangen und Sony-Kamera-Aufnahmen direkt ins Event legen.**
+Das Windows-/Desktop-Gegenstück zur TRACKFLOW-App für Motorsport-, Sport-, Presse- und Event-Fotografen.
 
-- **Receiver:** empfängt Fotos von der iPhone-App im LAN (verschlüsselt, fortsetzbar, Prüfsumme) – gleiches Protokoll wie der Mac-Receiver.
-- **Sony-Tether:** Aufnahmen der Sony ZV-E10 im Modus *PC-Fernbedienung* (via Sonys Imaging Edge Desktop Remote) landen automatisch im Event-Ordner. Später direkt per Sony Camera Remote SDK (`docs/SONY-SDK.md`).
+[![Build Windows](https://img.shields.io/github/actions/workflow/status/nikpottbecker/trackflow-desktop/build-windows.yml?branch=main&label=Windows%20build&logo=github&style=for-the-badge)](https://github.com/nikpottbecker/trackflow-desktop/actions/workflows/build-windows.yml)
+[![Release](https://img.shields.io/github/v/release/nikpottbecker/trackflow-desktop?include_prereleases&style=for-the-badge&label=Download)](https://github.com/nikpottbecker/trackflow-desktop/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
+
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
+![Electron](https://img.shields.io/badge/Electron-33-47848F?logo=electron&logoColor=white)
+![Node](https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white)
+![Local only](https://img.shields.io/badge/Daten-nur%20lokal-success)
+![No tracking](https://img.shields.io/badge/Tracking-keins-success)
+![Encrypted](https://img.shields.io/badge/LAN-ChaCha20--Poly1305-informational)
+
+</div>
+
+---
+
+## Was es kann
+
+| | |
+|---|---|
+| 📲 **iPhone-Receiver** | Empfängt Fotos von der TRACKFLOW-iPhone-App im WLAN – verschlüsselt, in Teilen fortsetzbar, mit SHA-256-Prüfung. Vorhandene Dateien werden nie überschrieben. |
+| 📷 **Sony-Tether** | Aufnahmen der Sony ZV-E10 (USB-Modus *PC-Fernbedienung*, z. B. über Sonys „Imaging Edge Desktop – Remote“) landen automatisch im Event-Ordner. |
+| 🔒 **Privat** | Kein Konto, keine Cloud, kein Tracking. Alles bleibt auf deinem Rechner und in deinem Netzwerk. |
+| 🖥️ **Einfach** | Installer oder portable `.exe`, QR-Code scannen, fertig. |
+
+## Installieren
+
+1. Lade die neueste `TRACKFLOW Desktop …exe` aus den [**Releases**](https://github.com/nikpottbecker/trackflow-desktop/releases) (Installer oder portable).
+2. Starten. Beim ersten Start fragt Windows nach Netzwerkzugriff – **„Privates Netzwerk“ erlauben**.
+3. Windows SmartScreen kann warnen, weil die App (noch) nicht signiert ist: „Weitere Informationen“ → „Trotzdem ausführen“.
+
+## iPhone koppeln
+
+1. TRACKFLOW Desktop starten – im Fenster erscheint ein **QR-Code**.
+2. iPhone-App: **Transfers › Ziele › Receiver** → QR scannen.
+3. Der **Abgleich-Code** (`XXXX-XXXX-XXXX`) muss auf beiden Geräten gleich sein.
+
+## Sony ZV-E10 tethern
+
+1. Kamera: *MENU › Setup › USB › USB-Verbindung* → **PC-Fernbedienung**.
+2. In Sonys „Imaging Edge Desktop – Remote“ den Speicherordner auf den **Tether-Ordner** von TRACKFLOW Desktop stellen.
+3. Event-Namen eintragen – neue Aufnahmen werden in `Bilder/TRACKFLOW/<Event>/` abgelegt (Original bleibt im Tether-Ordner).
+
+> Eine direkte Steuerung über das Sony Camera Remote SDK ist geplant, siehe [docs/SONY-SDK.md](docs/SONY-SDK.md).
 
 ## Entwickeln
+
 ```bash
 npm install
-npm test        # Protokoll-Interop mit der iPhone-App (Krypto) + Upload Ende-zu-Ende
-npm start       # Electron-App
-npm run dist    # Windows-Installer + portable .exe (auf Windows bzw. per GitHub Actions)
+npm test        # Krypto-Interop mit der iPhone-App, Upload Ende-zu-Ende, Tether
+npm start       # Electron-App starten
+npm run dist    # Windows-Installer + portable .exe
 ```
-Die `.exe` baut GitHub Actions (`.github/workflows/build-windows.yml`) bei jedem Push; bei einem Tag `v*` wird sie als Release angehängt.
 
-## Koppeln
-App starten → QR-Code im Fenster → iPhone: Transfers › Ziele › Receiver › QR scannen. Der Abgleich-Code (XXXX-XXXX-XXXX) muss auf beiden Seiten gleich sein.
-Windows-Firewall: beim ersten Start „Zugriff im privaten Netzwerk erlauben“ (Port 47811).
+Die `.exe` baut GitHub Actions bei jedem Push ([Workflow](.github/workflows/build-windows.yml)); bei einem Tag `v*` wird sie als Release veröffentlicht.
+
+## Sicherheit & Datenschutz
+
+Die App sammelt keine Daten und sendet nichts ins Internet. Der Receiver lauscht nur im lokalen Netz (Port 47811), jede Nachricht ist verschlüsselt. Details: [SECURITY.md](SECURITY.md) · [Datenschutz](https://trackflow.nikpottbecker.de/datenschutz/) · [Privacy](https://trackflow.nikpottbecker.de/privacy/)
+
+## Rechtliches
+
+- Lizenz: [MIT](LICENSE) · Drittanbieter-Software: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+- Anbieter/Verantwortlicher: Nik Pottbecker – [Impressum](https://trackflow.nikpottbecker.de/impressum/)
+- *Sony*, *Imaging Edge*, *ZV-E10* sind Marken der Sony Group Corporation; *Apple*, *iPhone* Marken der Apple Inc.; *Windows* eine Marke der Microsoft Corporation. TRACKFLOW ist ein unabhängiges Projekt und steht in keiner Verbindung zu diesen Unternehmen und wird von ihnen weder unterstützt noch empfohlen. Das Sony Camera Remote SDK ist nicht Bestandteil dieses Repositorys.
+- Bereitstellung ohne Gewähr („as is“); die Nutzung geschieht auf eigene Verantwortung. Dies ist keine Rechtsberatung.

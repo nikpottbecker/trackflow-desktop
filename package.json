@@ -3,11 +3,13 @@
   "version": "0.1.0",
   "description": "TRACKFLOW Desktop: Receiver für die TRACKFLOW-iPhone-App und Sony-Tether (PC-Fernbedienung)",
   "main": "src/main.js",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "private": true,
+  "author": "Nik Pottbecker",
+  "homepage": "https://trackflow.nikpottbecker.de",
   "scripts": {
     "start": "electron .",
-    "test": "node --test test/",
+    "test": "node --test",
     "dist": "electron-builder --win --x64"
   },
   "dependencies": {
